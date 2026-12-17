@@ -7,7 +7,7 @@ import urllib.request
 
 # Test datasets are served from the netZoo S3 bucket. A failed download raises
 # instead of silently leaving an HTTP error page on disk in place of the data.
-S3_BASE_URL = "https://netzoo-data.s3.us-east-2.amazonaws.com/netZooPy"
+S3_BASE_URL = "https://netzoo.s3.us-east-2.amazonaws.com/netZooPy"
 
 
 def _download(relative_path):
