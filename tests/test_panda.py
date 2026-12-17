@@ -226,7 +226,7 @@ def test_panda():
         )
         panda_obj.save_panda_results(test_panda + str(i) + ".txt")
         res = pd.read_csv(test_panda + str(i) + ".txt", sep=" ", header=None)
-        _download("tutorial_datasets/" + gt_test_panda + str(i) + ".txt")
+        _download("unittest_datasets/" + gt_test_panda + str(i) + ".txt")
         gt = pd.read_csv(gt_test_panda + str(i) + ".txt", sep=" ", header=None)
         pd.testing.assert_frame_equal(res, gt, rtol=1e-12, check_exact=False)
         # PPI
@@ -243,7 +243,7 @@ def test_panda():
         )
         panda_obj.save_panda_results(test_panda + str(i) + ".txt")
         res = pd.read_csv(test_panda + str(i) + ".txt", sep=" ", header=None)
-        _download("tutorial_datasets/" + gt_test_panda + str(i) + ".txt")
+        _download("unittest_datasets/" + gt_test_panda + str(i) + ".txt")
         gt = pd.read_csv(gt_test_panda + str(i) + ".txt", sep=" ", header=None)
         pd.testing.assert_frame_equal(res, gt, rtol=1e-12, check_exact=False)
         # Expression
@@ -260,7 +260,7 @@ def test_panda():
         )
         panda_obj.save_panda_results(test_panda + str(i) + ".txt")
         res = pd.read_csv(test_panda + str(i) + ".txt", sep=" ", header=None)
-        _download("tutorial_datasets/" + gt_test_panda + str(i) + ".txt")
+        _download("unittest_datasets/" + gt_test_panda + str(i) + ".txt")
         gt = pd.read_csv(gt_test_panda + str(i) + ".txt", sep=" ", header=None)
         pd.testing.assert_frame_equal(res, gt, rtol=1e-12, check_exact=False)
         # Expression and PPI
@@ -277,7 +277,7 @@ def test_panda():
         )
         panda_obj.save_panda_results(test_panda + str(i) + ".txt")
         res = pd.read_csv(test_panda + str(i) + ".txt", sep=" ", header=None)
-        _download("tutorial_datasets/" + gt_test_panda + str(i) + ".txt")
+        _download("unittest_datasets/" + gt_test_panda + str(i) + ".txt")
         gt = pd.read_csv(gt_test_panda + str(i) + ".txt", sep=" ", header=None)
         pd.testing.assert_frame_equal(res, gt, rtol=1e-12, check_exact=False)
 
