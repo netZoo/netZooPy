@@ -167,18 +167,18 @@ class LionessPuma(Puma):
             file: Path to save the network.
         """
         # self.lioness_network.to_csv(file, index=False, header=False, sep="\t")
-        if path.endswith(".txt"):
+        if file.endswith(".txt"):
             np.savetxt(
-                path, self.export_lioness_results, fmt="%s", delimiter=" ", header=""
+                file, self.export_lioness_results, fmt="%s", delimiter=" ", header=""
             )
-        elif path.endswith(".csv"):
+        elif file.endswith(".csv"):
             np.savetxt(
-                path, self.export_lioness_results, fmt="%s", delimiter=",", header=""
+                file, self.export_lioness_results, fmt="%s", delimiter=",", header=""
             )
-        elif path.endswith(".tsv"):
+        elif file.endswith(".tsv"):
             np.savetxt(
-                path, self.export_lioness_results, fmt="%s", delimiter="\t", header=""
+                file, self.export_lioness_results, fmt="%s", delimiter="\t", header=""
             )
         else:
-            np.save(path, self.export_lioness_results)
+            np.save(file, self.export_lioness_results)
         return None

@@ -1,10 +1,11 @@
 import pytest
 from netZooPy.puma.puma import Puma
+import numpy as np
 import pandas as pd
 from netZooPy.lioness.lioness_for_puma import LionessPuma
 
 
-def test_puma():
+def test_puma(tmp_path):
     # print(os.getcwd())
     print("Start Puma run ...")
     ppi = "tests/puma/ToyData/ToyPPIData.txt"
@@ -67,3 +68,13 @@ def test_puma():
         modeProcess="legacy"
     )
     lioness_obj = LionessPuma(puma_obj, computing='cpu', end = 3)
+
+    # ... and that its results can be saved in each format, and read back unchanged
+    expected = lioness_obj.export_lioness_results
+    for ext, sep in ((".txt", " "), (".csv", ","), (".tsv", "\t")):
+        out = str(tmp_path / ("lioness" + ext))
+        lioness_obj.save_lioness_results(out)
+        np.testing.assert_array_equal(np.loadtxt(out, dtype=str, delimiter=sep), expected)
+    out = str(tmp_path / "lioness.npy")
+    lioness_obj.save_lioness_results(out)
+    np.testing.assert_array_equal(np.load(out), expected)
