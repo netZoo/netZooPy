@@ -4,6 +4,10 @@ on:
     branches:
       - master
       - devel
+  pull_request:
+    branches:
+      - master
+      - devel
 
 jobs:
   build:
