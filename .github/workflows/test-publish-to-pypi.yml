@@ -63,3 +63,6 @@ jobs:
       uses: pypa/gh-action-pypi-publish@release/v1
       with:
         repository-url: https://test.pypi.org/legacy/
+        # Every push to devel or master uploads the current version again;
+        # TestPyPI refuses a file it already has, so skip those instead of failing.
+        skip-existing: true
