@@ -5,9 +5,11 @@ from netZooPy import dragon
 import urllib.error
 import urllib.request
 
-# Test datasets are served from the netZoo S3 bucket. A failed download raises
-# instead of silently leaving an HTTP error page on disk in place of the data.
-S3_BASE_URL = "https://netzoo-data.s3.us-east-2.amazonaws.com/netZooPy"
+# Test datasets are served from the netZoo S3 bucket. Each test file reads its
+# own folder: test_<method>.py downloads from netZooPy/unittest_datasets/<method>/.
+# A failed download raises instead of silently leaving an HTTP error page on
+# disk in place of the data.
+S3_BASE_URL = "https://netzoo.s3.us-east-2.amazonaws.com/netZooPy"
 
 
 def _download(relative_path):
@@ -32,8 +34,8 @@ def test_dragon():
     X1, X2, Theta, _ = dragon.simulate_dragon_data(eta11=0.005, eta12=0.005, eta22=0.05,
                                             p1=100, p2=500, epsilon=[0.1,0.1],
                                             n=n, seed=123)
-    _download("unittest_datasets/dragonx1.npy")
-    _download("unittest_datasets/dragonx2.npy")
+    _download("unittest_datasets/dragon/dragonx1.npy")
+    _download("unittest_datasets/dragon/dragonx2.npy")
     X1=np.load('dragonx1.npy')
     X2=np.load('dragonx2.npy')
     lambdas, lambdas_landscape = dragon.estimate_penalty_parameters_dragon(X1, X2)

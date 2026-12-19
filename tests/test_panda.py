@@ -8,9 +8,11 @@ import netZooPy.command_line as cmd
 import urllib.error
 import urllib.request
 
-# Test datasets are served from the netZoo S3 bucket. A failed download raises
-# instead of silently leaving an HTTP error page on disk in place of the data.
-S3_BASE_URL = "https://netzoo-data.s3.us-east-2.amazonaws.com/netZooPy"
+# Test datasets are served from the netZoo S3 bucket. Each test file reads its
+# own folder: test_<method>.py downloads from netZooPy/unittest_datasets/<method>/.
+# A failed download raises instead of silently leaving an HTTP error page on
+# disk in place of the data.
+S3_BASE_URL = "https://netzoo.s3.us-east-2.amazonaws.com/netZooPy"
 
 
 def _download(relative_path):
@@ -226,7 +228,7 @@ def test_panda():
         )
         panda_obj.save_panda_results(test_panda + str(i) + ".txt")
         res = pd.read_csv(test_panda + str(i) + ".txt", sep=" ", header=None)
-        _download("tutorial_datasets/" + gt_test_panda + str(i) + ".txt")
+        _download("unittest_datasets/panda/" + gt_test_panda + str(i) + ".txt")
         gt = pd.read_csv(gt_test_panda + str(i) + ".txt", sep=" ", header=None)
         pd.testing.assert_frame_equal(res, gt, rtol=1e-12, check_exact=False)
         # PPI
@@ -243,7 +245,7 @@ def test_panda():
         )
         panda_obj.save_panda_results(test_panda + str(i) + ".txt")
         res = pd.read_csv(test_panda + str(i) + ".txt", sep=" ", header=None)
-        _download("tutorial_datasets/" + gt_test_panda + str(i) + ".txt")
+        _download("unittest_datasets/panda/" + gt_test_panda + str(i) + ".txt")
         gt = pd.read_csv(gt_test_panda + str(i) + ".txt", sep=" ", header=None)
         pd.testing.assert_frame_equal(res, gt, rtol=1e-12, check_exact=False)
         # Expression
@@ -260,7 +262,7 @@ def test_panda():
         )
         panda_obj.save_panda_results(test_panda + str(i) + ".txt")
         res = pd.read_csv(test_panda + str(i) + ".txt", sep=" ", header=None)
-        _download("tutorial_datasets/" + gt_test_panda + str(i) + ".txt")
+        _download("unittest_datasets/panda/" + gt_test_panda + str(i) + ".txt")
         gt = pd.read_csv(gt_test_panda + str(i) + ".txt", sep=" ", header=None)
         pd.testing.assert_frame_equal(res, gt, rtol=1e-12, check_exact=False)
         # Expression and PPI
@@ -277,7 +279,7 @@ def test_panda():
         )
         panda_obj.save_panda_results(test_panda + str(i) + ".txt")
         res = pd.read_csv(test_panda + str(i) + ".txt", sep=" ", header=None)
-        _download("tutorial_datasets/" + gt_test_panda + str(i) + ".txt")
+        _download("unittest_datasets/panda/" + gt_test_panda + str(i) + ".txt")
         gt = pd.read_csv(gt_test_panda + str(i) + ".txt", sep=" ", header=None)
         pd.testing.assert_frame_equal(res, gt, rtol=1e-12, check_exact=False)
 
